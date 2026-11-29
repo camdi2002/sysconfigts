@@ -48,8 +48,7 @@ export type SysConfigSourcePayload = z.infer<
 >
 
 function gunzipBounded(bytes: Uint8Array, limit: number) {
-  if (bytes.byteLength < 18)
-    throw new Error("Truncated SysConfig gzip stream")
+  if (bytes.byteLength < 18) throw new Error("Truncated SysConfig gzip stream")
   const chunks: Uint8Array[] = []
   let size = 0
   const decoder = new Gunzip((chunk) => {
@@ -77,7 +76,7 @@ function gunzipBounded(bytes: Uint8Array, limit: number) {
   )
   const expectedCrc = trailer.getUint32(0, true)
   const expectedSize = trailer.getUint32(4, true)
-  if (expectedCrc !== computeCrc32(result) || expectedSize !== (size >>> 0))
+  if (expectedCrc !== computeCrc32(result) || expectedSize !== size >>> 0)
     throw new Error("Corrupted SysConfig gzip trailer")
   return result
 }
